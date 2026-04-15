@@ -1,5 +1,3 @@
-const DEFAULT_BELL_SOUND =
-  'data:audio/mp3;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU4LjMyLjEwNAAAAAAAAAAAAAAA//tQxAADB8AhSmxhIIEVCSiJrDCQBTcu3UrAIwUdkRgQbFAZC1CQEwTJ9mjRvBA4UOLD8nKVOWfh+UlK3z/177OXrfOdKl7pyn3Xf//WreyTRUoAWgBgkOAGbZHBgG1OF6zM82DWbZaUmMBptgQhGjsyYqc9ae9XFz280948NMBWInljyzsNRFLPWdnZGWrddDsjK1unuSrVN9jJsK8KuQtQCtMBjCEtImISdNKJOopIpBFpNSMbIHCSRpRR5iakjTiyzLhchUUBwCgyKiweBv/7UsQbg8isVNoMPMjAAAA0gAAABEVFGmgqK////9bP/6XCykxBTUUzLjEwMKqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq';
 window.loadOptions({
   wettyFitTerminal: true,
   wettyVoid: 0,
@@ -10,8 +8,6 @@ window.loadOptions({
     cursorBlink: false,
     cursorStyle: 'block',
     cursorWidth: 1,
-    bellSound: DEFAULT_BELL_SOUND,
-    bellStyle: 'none',
     drawBoldTextInBrightColors: true,
     fastScrollModifier: 'alt',
     fastScrollSensitivity: 5,
@@ -20,27 +16,17 @@ window.loadOptions({
     fontWeight: 'normal',
     fontWeightBold: 'bold',
     lineHeight: 1.0,
-    linkTooltipHoverDuration: 500,
     letterSpacing: 0,
     logLevel: 'info',
     scrollback: 1000,
     scrollSensitivity: 1,
-    screenReaderMode: false,
     macOptionIsMeta: false,
     macOptionClickForcesSelection: false,
     minimumContrastRatio: 1,
     disableStdin: false,
-    allowProposedApi: true,
-    allowTransparency: false,
     tabStopWidth: 8,
     rightClickSelectsWord: false,
-    rendererType: 'canvas',
-    windowOptions: {},
-    windowsMode: false,
     wordSeparator: ' ()[]{}\',"`',
-    convertEol: false,
-    termName: 'xterm',
-    cancelEvents: false,
 
     theme: {
       foreground: '#ffffff',

@@ -57,6 +57,7 @@ async function buildClient(watching){
                 assets: [
                     {from: './src/assets/xterm_config/*', to: 'xterm_config'},
                     {from: './src/assets/favicon.ico', to: 'favicon.ico'},
+                    {from: './node_modules/ghostty-web/ghostty-vt.wasm', to: 'ghostty-vt.wasm'},
                 ],
                 watch: watching,
             }),

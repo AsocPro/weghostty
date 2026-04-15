@@ -1,7 +1,4 @@
-import { FitAddon } from '@xterm/addon-fit';
-import { ImageAddon } from '@xterm/addon-image';
-import { WebLinksAddon } from '@xterm/addon-web-links';
-import { Terminal } from '@xterm/xterm';
+import { Ghostty, Terminal, FitAddon } from 'ghostty-web';
 import _ from 'lodash';
 
 import { terminal as termElement } from './disconnect/elements';
@@ -10,30 +7,63 @@ import { loadOptions } from './term/load';
 import type { Options } from './term/options';
 import type { Socket } from 'socket.io-client';
 
-export class Term extends Terminal {
+export class Term {
+  terminal: Terminal;
   socket: Socket;
   fitAddon: FitAddon;
   loadOptions: () => Options;
 
-  constructor(socket: Socket) {
-    super({ allowProposedApi: true });
+  private constructor(terminal: Terminal, socket: Socket) {
+    this.terminal = terminal;
     this.socket = socket;
     this.fitAddon = new FitAddon();
-    this.loadAddon(this.fitAddon);
-    this.loadAddon(new WebLinksAddon());
-    this.loadAddon(new ImageAddon());
+    this.terminal.loadAddon(this.fitAddon);
     this.loadOptions = loadOptions;
   }
 
+  static async create(socket: Socket): Promise<Term> {
+    const basePath = window.location.pathname.replace(/\/+$/, '');
+    const ghostty = await Ghostty.load(basePath + '/client/ghostty-vt.wasm');
+    const terminal = new Terminal({ ghostty });
+    return new Term(terminal, socket);
+  }
+
   resizeTerm(): void {
-    this.refresh(0, this.rows - 1);
     if (this.shouldFitTerm) this.fitAddon.fit();
-    this.socket.emit('resize', { cols: this.cols, rows: this.rows });
+    this.socket.emit('resize', { cols: this.terminal.cols, rows: this.terminal.rows });
   }
 
   get shouldFitTerm(): boolean {
     return this.loadOptions().wettyFitTerminal ?? true;
   }
+
+  // Delegate Terminal methods used throughout the codebase
+  open(element: HTMLElement) { this.terminal.open(element); }
+  write(data: string, cb?: () => void) { this.terminal.write(data, cb); }
+  writeln(data: string) { this.terminal.writeln(data); }
+  focus() { this.terminal.focus(); }
+  reset() { this.terminal.reset(); }
+  dispose() { this.terminal.dispose(); }
+  input(data: string, wasUserInput: boolean) { this.terminal.input(data, wasUserInput); }
+  get cols() { return this.terminal.cols; }
+  get rows() { return this.terminal.rows; }
+  get element() { return this.terminal.element; }
+  get options(): Record<string, unknown> { return this.terminal.options as unknown as Record<string, unknown>; }
+  set options(v: Record<string, unknown>) { Object.assign(this.terminal.options, v); }
+  onData(cb: (data: string) => void) { return this.terminal.onData(cb); }
+  onResize(cb: (size: { cols: number; rows: number }) => void) { return this.terminal.onResize(cb); }
+  onTitleChange(cb: (title: string) => void) { return this.terminal.onTitleChange(cb); }
+  hasSelection() { return this.terminal.hasSelection(); }
+  getSelection() { return this.terminal.getSelection(); }
+  select(col: number, row: number, length: number) { this.terminal.select(col, row, length); }
+  clearSelection() { this.terminal.clearSelection(); }
+  resize(cols: number, rows: number) { this.terminal.resize(cols, rows); }
+  // ghostty-web renders automatically via requestAnimationFrame; refresh is a no-op
+  refresh(_start: number, _end: number) { /* no-op */ }
+  attachCustomKeyEventHandler(handler: (event: KeyboardEvent) => boolean) {
+    this.terminal.attachCustomKeyEventHandler(handler);
+  }
+  loadAddon(addon: any) { this.terminal.loadAddon(addon); }
 }
 
 const ctrlButton = document.getElementById('onscreen-ctrl');
@@ -214,8 +244,8 @@ declare global {
   }
 }
 
-export function terminal(socket: Socket): Term | undefined {
-  const term = new Term(socket);
+export async function terminal(socket: Socket): Promise<Term | undefined> {
+  const term = await Term.create(socket);
   if (_.isNull(termElement)) return undefined;
   termElement.innerHTML = '';
   term.open(termElement);

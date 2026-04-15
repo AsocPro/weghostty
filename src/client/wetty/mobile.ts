@@ -1,14 +1,10 @@
-import _ from 'lodash';
-
 export function mobileKeyboard(): void {
-  const [screen] = Array.from(document.getElementsByClassName('xterm-screen'));
-  if (_.isNull(screen)) return;
-  screen.setAttribute('contenteditable', 'true');
-  screen.setAttribute('spellcheck', 'false');
-  screen.setAttribute('autocorrect', 'false');
-  screen.setAttribute('autocomplete', 'false');
-  screen.setAttribute('autocapitalize', 'false');
-  /*
-    term.scrollPort_.screen_.setAttribute('contenteditable', 'false');
-  */
+  const termEl = document.getElementById('terminal');
+  const target = termEl?.querySelector('canvas') ?? termEl;
+  if (!target) return;
+  target.setAttribute('contenteditable', 'true');
+  target.setAttribute('spellcheck', 'false');
+  target.setAttribute('autocorrect', 'false');
+  target.setAttribute('autocomplete', 'false');
+  target.setAttribute('autocapitalize', 'false');
 }

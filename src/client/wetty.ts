@@ -24,8 +24,8 @@ function onResize(term: Term): () => void {
   };
 }
 
-socket.on('connect', () => {
-  const term = terminal(socket);
+socket.on('connect', async () => {
+  const term = await terminal(socket);
   if (_.isUndefined(term)) return;
 
   if (!_.isNull(overlay)) overlay.style.display = 'none';
